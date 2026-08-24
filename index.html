@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RAFF APP</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    color:white;
+    overflow-x:hidden;
+    background:#08080d;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at 20% 20%, #6d28d9 0%, transparent 30%),
+        radial-gradient(circle at 80% 70%, #2563eb 0%, transparent 35%),
+        radial-gradient(circle at 50% 100%, #db2777 0%, transparent 30%),
+        #08080d;
+    z-index:-2;
+}
+
+.container{
+    max-width:480px;
+    min-height:100vh;
+    margin:auto;
+    padding:20px;
+    padding-bottom:100px;
+}
+
+/* HEADER */
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.logo{
+    font-size:23px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.logo span{
+    color:#a855f7;
+    text-shadow:0 0 15px #a855f7;
+}
+
+.profile{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#a855f7,#ec4899);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    box-shadow:0 0 25px #a855f7;
+}
+
+/* HERO */
+.hero{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:28px;
+    padding:25px;
+    backdrop-filter:blur(15px);
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-7px)}
+}
+
+.badge{
+    display:inline-block;
+    padding:8px 14px;
+    border-radius:30px;
+    font-size:11px;
+    background:rgba(168,85,247,.2);
+    border:1px solid #a855f7;
+    color:#d8b4fe;
+    margin-bottom:15px;
+}
+
+.hero h1{
+    font-size:32px;
+    line-height:1.1;
+}
+
+.hero p{
+    color:#b7b7c4;
+    margin:14px 0 20px;
+    font-size:14px;
+    line-height:1.6;
+}
+
+.main-btn{
+    width:100%;
+    border:none;
+    border-radius:18px;
+    padding:16px;
+    cursor:pointer;
+    color:white;
+    font-weight:bold;
+    font-size:15px;
+    background:linear-gradient(135deg,#7c3aed,#ec4899);
+    box-shadow:0 10px 30px rgba(168,85,247,.4);
+    transition:.3s;
+}
+
+.main-btn:active{
+    transform:scale(.96);
+}
+
+/* STAT */
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin:22px 0;
+}
+
+.stat{
+    text-align:center;
+    padding:15px 8px;
+    border-radius:20px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.stat b{
+    display:block;
+    font-size:18px;
+}
+
+.stat span{
+    color:#92929f;
+    font-size:11px;
+}
+
+/* MENU */
+.section-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:25px 0 14px;
+}
+
+.section-title h2{
+    font-size:18px;
+}
+
+.section-title span{
+    font-size:12px;
+    color:#a855f7;
+}
+
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+}
+
+.menu{
+    padding:20px;
+    border-radius:24px;
+    cursor:pointer;
+    transition:.3s;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.1);
+    backdrop-filter:blur(12px);
+}
+
+.menu:hover{
+    transform:translateY(-5px);
+    border-color:#a855f7;
+}
+
+.menu:active{
+    transform:scale(.96);
+}
+
+.icon{
+    width:50px;
+    height:50px;
+    border-radius:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:23px;
+    margin-bottom:15px;
+    background:linear-gradient(135deg,#7c3aed,#db2777);
+}
+
+.menu h3{
+    font-size:15px;
+    margin-bottom:5px;
+}
+
+.menu p{
+    font-size:11px;
+    color:#9999aa;
+}
+
+/* ACTIVITY */
+.activity{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:15px;
+    border-radius:20px;
+    background:rgba(255,255,255,.06);
+    margin-bottom:10px;
+}
+
+.activity-icon{
+    width:45px;
+    height:45px;
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#1e1b4b;
+}
+
+.activity-info{
+    flex:1;
+}
+
+.activity-info b{
+    display:block;
+    font-size:13px;
+}
+
+.activity-info span{
+    color:#88889a;
+    font-size:11px;
+}
+
+.status{
+    font-size:10px;
+    color:#86efac;
+}
+
+/* BOTTOM NAV */
+.bottom-nav{
+    position:fixed;
+    bottom:15px;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(440px,calc(100% - 30px));
+    padding:10px;
+    border-radius:25px;
+    display:flex;
+    justify-content:space-around;
+    background:rgba(20,20,30,.85);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 10px 40px rgba(0,0,0,.5);
+}
+
+.nav-item{
+    width:55px;
+    padding:9px 5px;
+    border-radius:16px;
+    text-align:center;
+    color:#7d7d8d;
+    font-size:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.nav-item .nav-icon{
+    display:block;
+    font-size:20px;
+    margin-bottom:3px;
+}
+
+.nav-item.active{
+    color:white;
+    background:linear-gradient(135deg,#7c3aed,#c026d3);
+    box-shadow:0 0 20px rgba(168,85,247,.5);
+}
+
+/* POPUP */
+.toast{
+    position:fixed;
+    top:25px;
+    left:50%;
+    transform:translate(-50%,-150px);
+    padding:14px 20px;
+    border-radius:15px;
+    background:#181824;
+    border:1px solid #a855f7;
+    box-shadow:0 10px 30px #000;
+    transition:.4s;
+    z-index:99;
+    font-size:13px;
+}
+
+.toast.show{
+    transform:translate(-50%,0);
+}
+
+@media(max-width:360px){
+    .hero h1{font-size:27px}
+    .container{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="toast" id="toast">✨ Fitur berhasil dibuka!</div>
+
+<div class="container">
+
+    <div class="header">
+        <div class="logo">RAFF<span>APP</span></div>
+        <div class="profile">👤</div>
+    </div>
+
+    <section class="hero">
+        <div class="badge">⚡ PREMIUM EXPERIENCE</div>
+
+        <h1>Website Tampilan<br>APK Masa Depan 🚀</h1>
+
+        <p>
+            Desain futuristik, animasi smooth, efek glassmorphism,
+            responsif, dan nyaman digunakan di Android.
+        </p>
+
+        <button class="main-btn" onclick="showToast('🚀 Aplikasi berhasil dijalankan!')">
+            MULAI SEKARANG
+        </button>
+    </section>
+
+    <div class="stats">
+        <div class="stat">
+            <b>99+</b>
+            <span>Features</span>
+        </div>
+
+        <div class="stat">
+            <b>24/7</b>
+            <span>Online</span>
+        </div>
+
+        <div class="stat">
+            <b>100%</b>
+            <span>Responsive</span>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <h2>Menu Utama</h2>
+        <span>Explore →</span>
+    </div>
+
+    <div class="menu-grid">
+
+        <div class="menu" onclick="showToast('🏠 Dashboard dibuka')">
+            <div class="icon">🏠</div>
+            <h3>Dashboard</h3>
+            <p>Kontrol utama aplikasi</p>
+        </div>
+
+        <div class="menu" onclick="showToast('👤 Profile dibuka')">
+            <div class="icon">👤</div>
+            <h3>Profile</h3>
+            <p>Informasi akun</p>
+        </div>
+
+        <div class="menu" onclick="showToast('⚡ Fitur Premium aktif')">
+            <div class="icon">⚡</div>
+            <h3>Premium</h3>
+            <p>Fitur eksklusif</p>
+        </div>
+
+        <div class="menu" onclick="showToast('⚙️ Pengaturan dibuka')">
+            <div class="icon">⚙️</div>
+            <h3>Settings</h3>
+            <p>Atur aplikasi</p>
+        </div>
+
+    </div>
+
+    <div class="section-title">
+        <h2>Aktivitas</h2>
+        <span>Semua</span>
+    </div>
+
+    <div class="activity">
+        <div class="activity-icon">🔥</div>
+        <div class="activity-info">
+            <b>System Online</b>
+            <span>Semua sistem berjalan normal</span>
+        </div>
+        <div class="status">ONLINE</div>
+    </div>
+
+    <div class="activity">
+        <div class="activity-icon">⚡</div>
+        <div class="activity-info">
+            <b>Performance Mode</b>
+            <span>Kecepatan aplikasi maksimal</span>
+        </div>
+        <div class="status">ACTIVE</div>
+    </div>
+
+</div>
+
+<div class="bottom-nav">
+
+    <div class="nav-item active" onclick="setActive(this)">
+        <span class="nav-icon">⌂</span>
+        Home
+    </div>
+
+    <div class="nav-item" onclick="setActive(this)">
+        <span class="nav-icon">🔍</span>
+        Search
+    </div>
+
+    <div class="nav-item" onclick="setActive(this)">
+        <span class="nav-icon">🔔</span>
+        Alert
+    </div>
+
+    <div class="nav-item" onclick="setActive(this)">
+        <span class="nav-icon">☻</span>
+        Account
+    </div>
+
+</div>
+
+<script>
+function showToast(message){
+    const toast = document.getElementById("toast");
+    toast.innerHTML = message;
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2500);
+}
+
+function setActive(element){
+    document.querySelectorAll(".nav-item").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    element.classList.add("active");
+    showToast("📱 Menu " + element.innerText.trim() + " dibuka");
+}
+</script>
+
+</body>
+</html>
